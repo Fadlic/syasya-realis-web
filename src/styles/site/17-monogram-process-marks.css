@@ -1,0 +1,298 @@
+/* ===== Montserrat body copy (V4.1) ===== */
+p,
+li,
+.lead {
+  letter-spacing: -0.005em;
+}
+body.sr .cover-quote {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  width: min(100%, 64em);
+}
+body.sr .cover-quote em.hl {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ===== S&R monogram (V4.2) ===== */
+.brand .mk {
+  height: 30px;
+  width: auto;
+  display: block;
+  margin-right: 2px;
+}
+.fb .mk {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+.lockup {
+  font-family: var(--sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  font-size: clamp(13px, 1.3vw, 17px);
+  color: #fff;
+  text-align: center;
+  line-height: 1.3;
+}
+.lockup span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 10px;
+  font-size: 0.62em;
+  letter-spacing: 0.42em;
+  color: rgba(255, 255, 255, 0.78);
+}
+.lockup span::before,
+.lockup span::after {
+  content: "";
+  width: clamp(28px, 4vw, 56px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.trailer .logo-mk {
+  width: clamp(110px, 13vw, 170px);
+  height: auto;
+  display: block;
+  margin: 0 auto 22px;
+  filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.6));
+}
+.trailer .lockup {
+  margin-bottom: 8px;
+}
+.ab-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  column-gap: clamp(28px, 5vw, 80px);
+  align-items: end;
+}
+.ab-hero > .eyebrow {
+  grid-column: 1/-1;
+}
+.ab-hero > h1,
+.ab-hero > .lead {
+  grid-column: 1;
+}
+.ab-mark {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: stretch;
+  margin: 0;
+  border-radius: 22px;
+  background: #0a0807;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(22px, 4vh, 40px);
+  padding: clamp(28px, 5vw, 64px) 20px;
+  min-height: 340px;
+}
+.ab-mark img {
+  width: min(62%, 230px);
+  height: auto;
+}
+@media (max-width: 900px) {
+  .ab-hero {
+    grid-template-columns: 1fr;
+  }
+  .ab-mark {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 36px;
+    min-height: 0;
+  }
+}
+.idg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+}
+.idt {
+  margin: 0;
+  border-radius: 22px;
+  aspect-ratio: 4/3.4;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.idt img {
+  width: 40%;
+  height: auto;
+  transition: transform 0.35s var(--ease-out);
+}
+.idt:hover img {
+  transform: scale(1.04);
+}
+.idt.k {
+  background: #0a0807;
+}
+.idt.w {
+  background: #fff;
+}
+.idt.r {
+  background: #e20a21;
+}
+.idt.r figcaption {
+  color: #fff;
+} /* 80% white on red was 3.4:1 */
+.idt figcaption {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.8);
+}
+.idt.w figcaption {
+  color: #5a5452;
+}
+.sw,
+.ty {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  background: rgba(255, 255, 255, 0.02);
+}
+.sw i {
+  display: block;
+  height: 54px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sw b,
+.ty b {
+  font-weight: 500;
+  font-size: 14px;
+}
+.sw .mono,
+.ty .mono {
+  color: var(--ink-3);
+  font-size: 10.5px;
+}
+.ty .aa {
+  font-size: 54px;
+  line-height: 1;
+  margin-bottom: 10px;
+  color: #fff;
+}
+.ty .aa.d {
+  font-family: var(--display);
+}
+.ty .aa.s {
+  font-family: var(--sans);
+  font-weight: 500;
+}
+@media (max-width: 1000px) {
+  .ty {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 640px) {
+  .idg {
+    grid-template-columns: 1fr;
+  }
+  .idt {
+    aspect-ratio: 16/10;
+  }
+  .idt img {
+    width: 30%;
+  }
+}
+
+/* ===== Process: brief to delivery (V4.2) ===== */
+.step h3 {
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.2;
+  text-wrap: balance;
+  padding-right: 10px;
+}
+.step-pts {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px 0 0;
+  display: grid;
+  gap: 7px;
+}
+.step-pts li {
+  position: relative;
+  padding-left: 15px;
+  color: var(--ink-3);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.step-pts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--detail);
+}
+
+/* ===== S&R marks, embedded (V4.2.1) ===== */
+:root {
+  --mk-light: url("/brand/sr-mark-light.webp");
+  --mk-dark: url("/brand/sr-mark-dark.webp");
+  --mk-mono: url("/brand/sr-mark-mono.webp");
+}
+.srm {
+  display: block;
+  aspect-ratio: 640/661;
+  background: var(--mk-light) center/contain no-repeat;
+  font-style: normal;
+}
+.srm.dark {
+  background-image: var(--mk-dark);
+}
+.srm.mono {
+  background-image: var(--mk-mono);
+}
+.brand .srm {
+  height: 30px;
+  width: 29px;
+  flex: none;
+  margin-right: 2px;
+}
+.fgrid .fb i.srm {
+  height: 42px;
+  width: 41px;
+  border-radius: 0;
+  background: var(--mk-light) center/contain no-repeat;
+  flex: none;
+}
+.trailer .srm {
+  width: clamp(110px, 13vw, 170px);
+  margin: 0 auto 22px;
+  filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.6));
+}
+.ab-mark .srm {
+  width: min(62%, 230px);
+}
+.idt .srm {
+  width: 40%;
+  transition: transform 0.35s var(--ease-out);
+}
+.idt:hover .srm {
+  transform: scale(1.04);
+}
+@media (max-width: 640px) {
+  .idt .srm {
+    width: 30%;
+  }
+}

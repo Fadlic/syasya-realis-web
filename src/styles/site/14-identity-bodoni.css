@@ -1,0 +1,273 @@
+/* ===== Syasya&Realis — Bodoni editorial identity ===== */
+body.sr .hero h1,
+body.sr .h2,
+body.sr .big,
+body.sr .ab-hero h1,
+body.sr .faq h2,
+body.sr .ab-cta p,
+body.sr .wm,
+body.sr .mf blockquote {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+}
+body.sr .hero h1 {
+  font-size: clamp(50px, 9vw, 164px);
+  line-height: 0.94;
+}
+body.sr .hero h1 .ln {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+body.sr .hero h1 .serif,
+body.sr .h2 .serif,
+body.sr .big .serif,
+body.sr .ab-hero h1 .serif,
+body.sr .faq h2 .serif,
+body.sr .ab-cta p .serif,
+body.sr .mf .serif {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+body.sr .h2 {
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+body.sr .big {
+  line-height: 0.95;
+}
+body.sr .svc h3,
+body.sr .step h3,
+body.sr .usp h3,
+body.sr .item-meta h3,
+body.sr .facts b,
+body.sr .qa summary {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+body.sr .brand,
+body.sr .fgrid .fb {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+body.sr .wm {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+body.sr .cover-quote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(19px, 1.7vw, 25px);
+  line-height: 1.4;
+  max-width: 30ch;
+  color: var(--ink);
+}
+body.sr .cover-quote em.hl {
+  font-style: italic;
+}
+body.sr .services .svc {
+  min-height: 0;
+  padding-bottom: 34px;
+}
+body.sr .services .svc h3 {
+  margin-bottom: 0;
+}
+.archive-lead {
+  margin-top: 16px;
+  max-width: 40ch;
+}
+.about-more {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--detail);
+  font-size: 15px;
+  border-bottom: 1px solid rgba(157, 217, 243, 0.4);
+  padding-bottom: 2px;
+}
+.about-more:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+/* manifesto */
+.manifesto {
+  padding-top: 0;
+}
+.mf {
+  margin: 0;
+  border-radius: 28px;
+  padding: clamp(56px, 11vh, 130px) clamp(24px, 6vw, 96px);
+  text-align: center;
+  background:
+    radial-gradient(70% 90% at 0% 0%, #e20a21 0%, rgba(158, 8, 22, 0.85) 24%, rgba(10, 8, 7, 0) 60%),
+    radial-gradient(
+      75% 95% at 100% 100%,
+      rgba(157, 217, 243, 0.6) 0%,
+      rgba(78, 147, 184, 0.42) 28%,
+      rgba(10, 8, 7, 0) 64%
+    ),
+    #0a0807;
+}
+.mf blockquote p {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(34px, 5.2vw, 86px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+  margin: 0 auto;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.mf blockquote .serif {
+  color: var(--detail);
+}
+.mf figcaption {
+  margin-top: clamp(24px, 4vh, 40px);
+  color: rgba(238, 246, 251, 0.75);
+}
+.mf figcaption::before {
+  content: "— ";
+}
+@media (max-width: 1000px) {
+  .services {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Libre Bodoni Regular for every display heading */
+body.sr .hero h1,
+body.sr .h2,
+body.sr .big,
+body.sr .ab-hero h1,
+body.sr .faq h2,
+body.sr .ab-cta p,
+body.sr .wm,
+body.sr .mf blockquote p,
+body.sr .svc h3,
+body.sr .step h3,
+body.sr .usp h3,
+body.sr .item-meta h3,
+body.sr .facts b,
+body.sr .qa summary,
+body.sr .brand,
+body.sr .fgrid .fb,
+body.sr .hero h1 .serif,
+body.sr .h2 .serif,
+body.sr .big .serif,
+body.sr .ab-hero h1 .serif,
+body.sr .faq h2 .serif,
+body.sr .ab-cta p .serif,
+body.sr .mf .serif,
+body.sr .cover-quote {
+  font-weight: 400;
+}
+.brand span {
+  font-weight: 400;
+}
+/* services cards with copy; about second paragraph */
+body.sr .services .svc p {
+  display: block;
+  margin-top: 12px;
+}
+body.sr .services .svc {
+  padding-bottom: 40px;
+}
+.about-p2 {
+  margin-top: 14px;
+}
+body.sr #about .intro {
+  align-items: start;
+}
+/* discipline strip in Libre Bodoni, alternating italic blue */
+body.sr .clients span,
+body.sr .clients span.s {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+body.sr .clients span.s {
+  font-style: italic;
+  color: var(--detail);
+}
+/* tidy: no horizontal overflow in the colophon; headline sized to its column */
+.contact {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.contact > * {
+  min-width: 0;
+}
+#brief {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+#brief .f {
+  min-width: 0;
+}
+#brief input,
+#brief select,
+#brief textarea {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 760px) {
+  #brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+body.sr .contact .big {
+  font-size: clamp(44px, 6.2vw, 120px);
+}
+@media (max-width: 1000px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc {
+    border-right: 0;
+  }
+}
+/* Libre Bodoni has long descenders: give display lines room so g/p/y never clip or touch the next line */
+body.sr .hero h1 {
+  line-height: 1.02;
+}
+body.sr .hero h1 .ln {
+  padding-bottom: 0.3em;
+  margin-bottom: -0.3em;
+}
+body.sr .h2 {
+  line-height: 1.14;
+}
+body.sr .big {
+  line-height: 1.06;
+}
+body.sr .ab-hero h1 {
+  line-height: 1.08;
+}
+body.sr .faq h2,
+body.sr .ab-cta p {
+  line-height: 1.1;
+}
+body.sr .mf blockquote p {
+  line-height: 1.14;
+}
+body.sr .cover-quote {
+  max-width: none;
+  width: min(100%, 49em);
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+body.sr .hero-row .acts {
+  margin-left: auto;
+}

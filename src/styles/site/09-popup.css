@@ -1,0 +1,150 @@
+/* ===== pop-up offer (sent from the admin board) ===== */
+.po {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+  place-items: center;
+  padding: 20px;
+  background: rgba(14, 13, 13, 0.45);
+  backdrop-filter: blur(10px) saturate(0.9);
+  -webkit-backdrop-filter: blur(10px) saturate(0.9);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+.po.show {
+  display: grid;
+}
+.po.in {
+  opacity: 1;
+}
+.pcard {
+  position: relative;
+  width: min(400px, 100%);
+  background: #141110;
+  border: 1px solid rgba(157, 217, 243, 0.28);
+  border-radius: 20px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.95);
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.55s var(--ease);
+}
+.po.in .pcard {
+  transform: none;
+}
+.pcard .x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.pcard .x:hover {
+  border-color: var(--rose);
+  color: var(--ink);
+}
+.pcard .po-eye {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+.pcard .po-big {
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 12px 0 4px;
+}
+.pcard h3 {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-top: 8px;
+  font-weight: 600;
+}
+.pcard p {
+  color: var(--ink-2);
+  font-size: 15px;
+  margin-top: 10px;
+}
+.pcard .code {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  border: 1.5px dashed rgba(226, 10, 33, 0.7);
+  border-radius: 12px;
+  padding: 11px 14px;
+  width: 100%;
+  text-align: left;
+}
+.pcard .code b {
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: var(--rose);
+}
+.pcard .code span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.pcard .cta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  min-height: 50px;
+  border-radius: 99px;
+  background: var(--rose);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 15.5px;
+  transition: background 0.3s;
+}
+.pcard .cta:hover {
+  background: var(--detail);
+}
+.pcard .fine {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-top: 12px;
+  text-align: center;
+}
+.applied {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  border: 1px solid rgba(226, 10, 33, 0.55);
+  background: rgba(226, 10, 33, 0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.applied[hidden] {
+  display: none;
+}
+.applied b {
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--rose);
+}
+.applied button {
+  font-size: 13px;
+  color: var(--ink-3);
+  text-decoration: underline;
+}
+body.po-open {
+  overflow: hidden;
+}

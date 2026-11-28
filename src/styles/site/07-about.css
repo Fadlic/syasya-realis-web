@@ -1,0 +1,158 @@
+/* ===== About us page ===== */
+.ab-hero {
+  padding-top: clamp(140px, 22vh, 220px);
+}
+.ab-hero h1 {
+  font-size: clamp(48px, 8.4vw, 140px);
+  letter-spacing: -0.058em;
+  line-height: 0.9;
+  font-weight: 600;
+  max-width: 12ch;
+  text-wrap: balance;
+}
+.ab-hero h1 .serif {
+  color: var(--rose);
+}
+.ab-hero .lead {
+  margin-top: clamp(24px, 4vh, 40px);
+  max-width: 52ch;
+}
+.ab-hero .lead + .lead {
+  margin-top: 16px;
+}
+.profile {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.profile p {
+  color: var(--ink-2);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.65;
+  max-width: 58ch;
+}
+.profile p + p {
+  margin-top: 16px;
+}
+.facts-list {
+  border-top: 1px solid var(--line);
+}
+.facts-list div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15.5px;
+}
+.facts-list dt {
+  color: var(--ink-3);
+}
+.facts-list .ph-row dd {
+  color: var(--ink-4);
+  font-style: italic;
+}
+.usps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.usp {
+  background: var(--bg);
+  padding: 32px 26px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background 0.5s var(--ease);
+}
+.usp:hover {
+  background: var(--bg-2);
+}
+.usp .n {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--rose);
+  letter-spacing: 0.08em;
+}
+.usp h3 {
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  line-height: 1.08;
+}
+.usp p {
+  color: var(--ink-3);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.quote {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 24px;
+  background: var(--bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.quote blockquote {
+  font-family: var(--serif);
+  font-size: clamp(22px, 1.9vw, 27px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.quote blockquote::before {
+  content: "“";
+  color: var(--rose);
+  margin-right: 2px;
+}
+.quote figcaption {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.quote figcaption b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+.quote.empty {
+  border-style: dashed;
+  background: transparent;
+  justify-content: center;
+  min-height: 220px;
+}
+.quote.empty blockquote {
+  color: var(--ink-4);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.quote.empty blockquote::before {
+  content: "";
+}
+.ab-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(40px, 7vh, 72px);
+}
+.ab-cta p {
+  font-size: clamp(40px, 6vw, 96px);
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  font-weight: 600;
+}
+.ab-cta p .serif {
+  color: var(--rose);
+}

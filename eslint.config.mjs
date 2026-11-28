@@ -25,7 +25,7 @@ const shared = {
 };
 
 export default [
-  { ignores: ["dist/", "node_modules/", ".astro/", "src/**/*.ts"] }, // TypeScript is checked by Astro
+  { ignores: ["dist/", "node_modules/", ".astro/", ".claude/", "src/**/*.ts"] }, // TypeScript is checked by Astro; .claude/ holds third-party agent skills
   js.configs.recommended,
   {
     files: ["public/js/**/*.js", "public/admin/**/*.js"],

@@ -1,0 +1,240 @@
+/* ===== white + blue body copy (body.duo) ===== */
+em.hl {
+  font-style: normal;
+}
+body.duo em.hl {
+  color: var(--detail);
+}
+body.duo .hero-row p,
+body.duo .lead,
+body.duo .profile p {
+  color: var(--ink);
+}
+body.duo .h2 .serif,
+body.duo .ab-hero h1 .serif,
+body.duo .faq h2 .serif,
+body.duo .ab-cta p .serif {
+  color: var(--detail);
+}
+body.duo .svc h3,
+body.duo .step h3,
+body.duo .usp h3 {
+  color: var(--ink);
+}
+body.duo .svc p,
+body.duo .step p,
+body.duo .usp p,
+body.duo .facts span,
+body.duo .qa .ans {
+  color: var(--ink-2);
+}
+body.duo .step .mono,
+body.duo .item-meta .mono,
+body.duo .facts b {
+  color: var(--detail);
+}
+body.duo .svc li,
+body.duo .meta-tags span {
+  color: var(--detail);
+  border-color: rgba(157, 217, 243, 0.35);
+}
+
+/* ===== reference theme (body.ref): ~60% black · ~25-30% blue · ~10% red gradient · white type ===== */
+body.ref {
+  --red-black: radial-gradient(120% 110% at 0% 0%, #e20a21 0%, #9e0816 28%, #3a0509 55%, #0a0807 85%);
+  --blue-panel: #9dd9f3;
+  --panel-r: 22px;
+  --blue-grad: radial-gradient(130% 120% at 15% 0%, #d6f1fc 0%, #9dd9f3 38%, #6db9de 72%, #3f86ac 100%);
+  --blue-black: radial-gradient(120% 110% at 100% 0%, #9dd9f3 0%, #4e93b8 24%, #173447 52%, #0a0807 85%);
+  /* blue + black + red in one surface, like the reference cards */
+  --tri:
+    radial-gradient(80% 90% at 0% 0%, #e20a21 0%, rgba(158, 8, 22, 0.85) 24%, rgba(10, 8, 7, 0) 62%),
+    radial-gradient(
+      85% 95% at 100% 100%,
+      rgba(157, 217, 243, 0.62) 0%,
+      rgba(78, 147, 184, 0.45) 28%,
+      rgba(10, 8, 7, 0) 64%
+    ),
+    #0a0807;
+  --tri-blue:
+    radial-gradient(42% 60% at 100% 100%, #e20a21 0%, #8a0713 22%, #0a0807 40%, rgba(10, 8, 7, 0) 46%),
+    radial-gradient(130% 120% at 12% 0%, #d6f1fc 0%, #9dd9f3 45%, #6db9de 100%);
+}
+/* hero: red bloom into black, faint blue rim light */
+body.ref .hero-media .ph::before {
+  background:
+    radial-gradient(
+      55% 70% at 82% 78%,
+      #e20a21 0%,
+      rgba(158, 8, 22, 0.75) 22%,
+      rgba(58, 5, 9, 0.55) 42%,
+      rgba(10, 8, 7, 0) 68%
+    ),
+    radial-gradient(
+      55% 65% at 6% 10%,
+      rgba(157, 217, 243, 0.38) 0%,
+      rgba(78, 147, 184, 0.22) 30%,
+      rgba(157, 217, 243, 0) 62%
+    ),
+    #0a0807;
+}
+body.ref .hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(50% 60% at 85% 85%, rgba(226, 10, 33, 0.35), rgba(226, 10, 33, 0) 70%);
+  mix-blend-mode: screen;
+}
+/* intro facts: one blue card, one red→black card */
+body.ref .facts {
+  gap: 10px;
+  background: none;
+  border: 0;
+}
+body.ref .facts div {
+  border-radius: var(--panel-r);
+  border: 1px solid var(--line);
+}
+body.ref .facts div:nth-child(1) {
+  background: var(--tri-blue);
+  border-color: transparent;
+}
+body.ref .facts div:nth-child(1) b,
+body.ref .facts div:nth-child(1) span {
+  color: #0a0807;
+}
+body.ref .facts div:nth-child(4) {
+  background: var(--tri);
+  border-color: transparent;
+}
+body.ref .facts div:nth-child(2) {
+  background: var(--blue-black);
+  border-color: transparent;
+}
+body.ref .facts div:nth-child(2) b,
+body.ref .facts div:nth-child(2) span {
+  color: #fff;
+}
+body.ref .facts div:nth-child(4) b,
+body.ref .facts div:nth-child(4) span {
+  color: #fff;
+}
+/* selected work: stages rotate blue / red→black / black, rounded like cards */
+body.ref .shot {
+  border-radius: var(--panel-r);
+}
+body.ref .item:nth-child(4n + 1) .shot.stage.filmstage {
+  background: var(--tri-blue);
+}
+body.ref .item:nth-child(4n + 2) .shot.stage.filmstage {
+  background: var(--tri);
+}
+body.ref .item:nth-child(4n + 3) .shot.stage.filmstage {
+  background: var(--red-black);
+}
+body.ref .item:nth-child(4n) .shot.stage.filmstage {
+  background: var(--blue-black);
+}
+body.ref .item .film {
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.75);
+}
+/* services: key services carry a red glow from the top */
+body.ref .svc.key {
+  background:
+    radial-gradient(120% 55% at 0% 0%, rgba(226, 10, 33, 0.32), rgba(226, 10, 33, 0) 65%),
+    radial-gradient(90% 45% at 100% 100%, rgba(157, 217, 243, 0.14), rgba(157, 217, 243, 0) 70%);
+}
+body.ref .svc:not(.key) {
+  background: radial-gradient(120% 55% at 100% 0%, rgba(157, 217, 243, 0.16), rgba(157, 217, 243, 0) 65%);
+}
+body.ref .svc.key:hover {
+  background: radial-gradient(120% 70% at 0% 0%, rgba(226, 10, 33, 0.45), rgba(226, 10, 33, 0) 70%);
+}
+/* process: a blue panel with a red→black bloom in the corner */
+body.ref #process {
+  --bg: var(--blue-panel);
+  --ink: #0a0807;
+  --ink-2: #14232c;
+  --ink-3: #24343d;
+  --line: rgba(10, 8, 7, 0.22);
+  --line-2: rgba(10, 8, 7, 0.35);
+  --detail: #0a0807;
+  --rose-t: #b00718;
+  margin: 0 var(--pad) clamp(90px, 14vh, 170px);
+  border-radius: calc(var(--panel-r) + 6px);
+  padding: clamp(48px, 8vh, 88px) clamp(24px, 4vw, 56px) !important;
+  color: var(--ink);
+  overflow: hidden;
+  background:
+    radial-gradient(34% 58% at 100% 0%, #e20a21 0%, #8a0713 30%, #0a0807 54%, rgba(10, 8, 7, 0) 57%), var(--blue-grad);
+}
+body.ref #process .eyebrow span:last-child {
+  color: #eef6fb;
+}
+body.ref #process .step::before {
+  background: #0a0807;
+}
+body.ref #process .step:hover::before {
+  background: #e20a21;
+}
+body.ref.duo #process .h2 .serif {
+  color: #b00718;
+}
+/* contact: the headline sits on a red→black panel */
+body.ref .contact > div:first-child {
+  background: var(--tri);
+  border-radius: calc(var(--panel-r) + 6px);
+  padding: clamp(28px, 4vw, 52px);
+}
+body.ref .contact > div:first-child .big .serif {
+  color: var(--blue-panel);
+}
+body.ref .contact .reach a,
+body.ref .contact .reach button {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+body.ref .contact .reach .ico {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+body.ref .contact .reach .lbl small,
+body.ref .contact #copyHint {
+  color: rgba(238, 246, 251, 0.7);
+}
+/* about page: blue + red→black cards in the selling points */
+body.ref .usps {
+  gap: 10px;
+  background: none;
+  border: 0;
+}
+body.ref .usp {
+  border-radius: var(--panel-r);
+  border: 1px solid var(--line);
+}
+body.ref .usp:nth-child(1) {
+  background: var(--tri-blue);
+}
+body.ref .usp:nth-child(1) h3,
+body.ref .usp:nth-child(1) p {
+  color: #0a0807;
+}
+body.ref .usp:nth-child(1) .n {
+  color: #b00718;
+}
+body.ref .usp:nth-child(5) {
+  background: var(--tri);
+}
+body.ref .usp:nth-child(3) {
+  background: var(--blue-black);
+}
+body.ref .usp:nth-child(3) h3,
+body.ref .usp:nth-child(3) p {
+  color: #fff;
+}
+body.ref .usp:nth-child(5) h3,
+body.ref .usp:nth-child(5) p,
+body.ref .usp:nth-child(5) .n {
+  color: #fff;
+}

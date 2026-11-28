@@ -1,0 +1,232 @@
+/* ===== hero HUD sits inside the viewfinder corners (V4.3.1) ===== */
+.frame {
+  top: 88px;
+}
+.hud {
+  top: 104px;
+  left: calc(var(--pad) + 18px);
+  right: calc(var(--pad) + 18px);
+}
+.hero-media .ph::after {
+  top: 138px;
+  right: calc(var(--pad) + 18px);
+}
+@media (max-width: 760px) {
+  .frame {
+    top: 78px;
+  }
+  .hud {
+    top: 92px;
+    left: calc(var(--pad) + 14px);
+    right: calc(var(--pad) + 14px);
+  }
+  .hero-media .ph::after {
+    top: 122px;
+    right: calc(var(--pad) + 14px);
+  }
+}
+
+/* ===== Theme parity for sub-pages (V4.4): same red / blue / black gradients as the home page ===== */
+/* page heroes: the cover's red bloom + blue rim light */
+body.ref main:not(#top) > .ab-hero {
+  position: relative;
+  isolation: isolate;
+}
+body.ref main:not(#top) > .ab-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -140px;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      48% 70% at 88% 70%,
+      #e20a21 0%,
+      rgba(158, 8, 22, 0.7) 24%,
+      rgba(58, 5, 9, 0.45) 44%,
+      rgba(10, 8, 7, 0) 70%
+    ),
+    radial-gradient(
+      50% 60% at 4% 6%,
+      rgba(157, 217, 243, 0.34) 0%,
+      rgba(78, 147, 184, 0.2) 30%,
+      rgba(157, 217, 243, 0) 62%
+    );
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+/* closing call to action = the home contact panel */
+body.ref .ab-cta {
+  background: var(--tri);
+  border: 0;
+  border-radius: calc(var(--panel-r) + 6px);
+  padding: clamp(36px, 6vh, 64px) clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+body.ref .ab-cta p .serif {
+  color: var(--blue-panel);
+}
+/* About · the name: blue-black and red-black pair */
+body.ref .ci-names article:nth-child(1) {
+  background: var(--blue-black);
+  border-color: transparent;
+}
+body.ref .ci-names article:nth-child(2) {
+  background: var(--red-black);
+  border-color: transparent;
+}
+body.ref .ci-names p:last-child {
+  color: #eef6fb;
+}
+body.ref .ci-names article:nth-child(1) h2,
+body.ref .ci-names article:nth-child(2) h2 {
+  color: #fff;
+}
+body.ref .ci-names article:nth-child(1) .mono {
+  color: #9dd9f3;
+}
+body.ref .ci-names article:nth-child(2) .mono {
+  color: #ffb3bb;
+}
+body.ref .ci-names article:nth-child(2) h2 .serif {
+  color: var(--blue-panel);
+}
+/* About · the mark: blue panel, like Process */
+body.ref #ab-mark {
+  --ink: #0a0807;
+  --ink-2: #14232c;
+  --ink-3: #24343d;
+  --line: rgba(10, 8, 7, 0.22);
+  --detail: #0a0807;
+  --rose-t: #b00718;
+  margin: 0 var(--pad) clamp(90px, 14vh, 170px);
+  border-radius: calc(var(--panel-r) + 6px);
+  padding: clamp(48px, 8vh, 88px) clamp(24px, 4vw, 56px) !important;
+  color: var(--ink);
+  overflow: hidden;
+  background:
+    radial-gradient(34% 58% at 100% 0%, #e20a21 0%, #8a0713 30%, #0a0807 54%, rgba(10, 8, 7, 0) 57%), var(--blue-grad);
+}
+body.ref #ab-mark .eyebrow span:last-child,
+body.ref #ab-mark .eyebrow a {
+  color: #eef6fb;
+}
+body.ref #ab-mark .h2 .serif {
+  color: #0a0807;
+}
+body.ref #ab-mark .eyebrow .num,
+body.ref #ab-mark .eyebrow span:first-child {
+  color: #0a0807;
+}
+body.ref #ab-mark .anat-mark {
+  background: radial-gradient(70% 70% at 0% 0%, #e20a21 0%, #9e0816 22%, #3a0509 46%, #0a0807 72%), #0a0807;
+  border-color: transparent;
+  box-shadow: 0 30px 60px -30px rgba(10, 8, 7, 0.6);
+}
+body.ref #ab-mark .anat-list li {
+  background: rgba(10, 8, 7, 0.9);
+  border-color: transparent;
+  color: #eef6fb;
+}
+body.ref #ab-mark .anat-list li.on {
+  border-color: #e20a21;
+  background: #0a0807;
+}
+body.ref #ab-mark .anat-list h3 {
+  color: #fff;
+}
+body.ref #ab-mark .anat-list p {
+  color: #c9e0ec;
+}
+body.ref #ab-mark .anat-note {
+  color: #14232c;
+}
+/* Guidelines · logo tiles and type cards on the same surfaces */
+body.ref .ci-type article:nth-child(1) {
+  background: var(--blue-black);
+  border-color: transparent;
+}
+body.ref .ci-type article:nth-child(2) {
+  background: var(--tri);
+  border-color: transparent;
+}
+body.ref .ci-type p {
+  color: #c9e0ec;
+}
+body.ref .ci-type .abc {
+  color: #eef6fb;
+}
+/* Guidelines · palette sits on a red-black panel, like the home colophon */
+body.ref #brand-guidelines section:has(> .ci-pal) {
+  margin: 0 var(--pad) clamp(90px, 14vh, 170px);
+  border-radius: calc(var(--panel-r) + 6px);
+  padding: clamp(48px, 8vh, 88px) clamp(24px, 4vw, 56px) !important;
+  background: var(--red-black);
+}
+body.ref #brand-guidelines section:has(> .ci-pal) .ci-pal button {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+body.ref .cons-copy article {
+  border-top-color: var(--line);
+}
+body.ref .app .ph-wrap {
+  box-shadow: 0 30px 60px -34px rgba(226, 10, 33, 0.45);
+}
+@media (max-width: 760px) {
+  body.ref #ab-mark,
+  body.ref #brand-guidelines section:has(> .ci-pal) {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+}
+
+/* ===== Media grayscale → colour reveal (archive content only; intro, hero & lightbox untouched) ===== */
+#projTrack .fr > video,
+#grid .item :is(video, img),
+#gallery .ph-item > img,
+#designGrid .shot > img {
+  filter: grayscale(1) contrast(1.05);
+}
+#projTrack .fr > video,
+#gallery .ph-item > img {
+  transition:
+    filter 0.3s ease,
+    transform 0.5s var(--ease-out);
+}
+#grid .item :is(video, img),
+#designGrid .shot > img {
+  transition:
+    transform 0.5s var(--ease-out),
+    filter 0.3s ease;
+}
+@media (hover: hover) {
+  #projTrack .pf:hover .fr > video,
+  #grid .item:hover :is(video, img),
+  #gallery .ph-item:hover > img,
+  #designGrid .d-item:hover .shot > img {
+    filter: none;
+  }
+}
+#projTrack .pf:focus-visible .fr > video,
+#grid .item:focus-within :is(video, img),
+#designGrid .d-item:focus-visible .shot > img {
+  filter: none;
+}
+@media (hover: none) {
+  /* touch screens have no hover: media shows in colour at rest */
+  #projTrack .fr > video,
+  #grid .item :is(video, img),
+  #gallery .ph-item > img,
+  #designGrid .d-item .shot > img {
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #projTrack .fr > video,
+  #grid .item :is(video, img),
+  #gallery .ph-item > img,
+  #designGrid .shot > img {
+    transition: filter 0.2s linear;
+  }
+}
