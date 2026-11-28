@@ -25,7 +25,7 @@ const PREVIEW_PLACEHOLDERS = false; // true = show empty slots (layout preview o
 const SITE = {
   name: "Syasya&Realis", // company name
   short: "S&R", // short mark (film strip edge print)
-  email: SITE_DATA.email || "hello@studio.com",
+  email: SITE_DATA.email || "syasyaandrealis@gmail.com",
   instagram: SITE_DATA.instagram || "#",
   whatsapp: SITE_DATA.whatsapp || "#",
   whatsappNumber: SITE_DATA.whatsappNumber || "", // used by "Send via WhatsApp"
