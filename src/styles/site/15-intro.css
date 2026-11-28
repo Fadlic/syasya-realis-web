@@ -19,17 +19,29 @@
     opacity 0.25s var(--ease-out),
     transform 0.25s var(--ease-out);
 }
-/* intro exit: the frame breaks into shards (05-intro.js) */
-.shards {
+/* intro exit: a camera iris closes over the trailer and opens on the site (05-intro.js) */
+.iris {
   position: fixed;
   inset: 0;
   z-index: 301;
+  overflow: hidden;
   pointer-events: none;
 }
-.shards i {
+.iris i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 -1px 0 rgba(157, 217, 243, 0.35); /* the blade edge catches a little light */
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.iris b {
   position: absolute;
   inset: 0;
-  will-change: transform, opacity;
+  background: var(--ink);
+  opacity: 0;
+  will-change: opacity;
 }
 .trailer .reel {
   position: absolute;
@@ -352,5 +364,10 @@
   }
   .trailer .clip {
     transition: none;
+  }
+  /* no shutter, no zoom: the trailer simply fades to the site */
+  .trailer.out {
+    transform: none;
+    transition: opacity 0.4s linear !important;
   }
 }
