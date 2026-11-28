@@ -138,17 +138,20 @@ const INTRO = Object.assign({ enabled: true, clipSeconds: 3.2, oncePerVisit: tru
         focus(Math.hypot(dx / innerWidth, dy / innerHeight) < 0.2 || e.target.closest(".go"));
       });
     const goBtn = document.getElementById("introGo");
-    const ease = "cubic-bezier(0.23, 1, 0.32, 1)";
 
     /* camera shutter: an iris of eight blades closes over the trailer, a soft exposure flash,
        then it opens on the site, which settles from a slight zoom (transform and opacity only) */
     const shutter = finish => {
       const R = Math.hypot(innerWidth, innerHeight) / 2 + 2,
         N = 8,
-        CLOSE = 200,
-        HOLD = 70,
-        OPEN = 550,
+        CLOSE = 560,
+        HOLD = 150,
+        OPEN = 950,
+        TWIST = 12,
+        ZOOM = "#nav, #top > .hero",
         T = CLOSE + HOLD + OPEN;
+      // the frame is captured: the trailer holds still under the closing blades
+      box.querySelectorAll("video").forEach(v => v.pause());
       const iris = document.createElement("div");
       iris.className = "iris";
       iris.setAttribute("aria-hidden", "true");
@@ -158,15 +161,17 @@ const INTRO = Object.assign({ enabled: true, clipSeconds: 3.2, oncePerVisit: tru
       for (let i = 0; i < N; i++) {
         const a = (360 / N) * i,
           b = document.createElement("i");
-        b.style.cssText = `width:${R * 3}px;height:${R * 2}px;margin:${-R * 2}px 0 0 ${-R * 1.5}px;transform:${at(a, R)}`;
+        // 2R wide and 1.2R deep: eight of them still cover the whole frame when closed
+        b.style.cssText = `width:${R * 2}px;height:${R * 1.2}px;margin:${-R * 1.2}px 0 0 ${-R}px;transform:${at(a, R)}`;
         iris.appendChild(b);
         anims.push(
           b.animate(
             [
-              { transform: at(a, R), easing: "cubic-bezier(0.55, 0, 1, 0.45)" },
-              { transform: at(a + 18, 0), offset: CLOSE / T },
-              { transform: at(a + 18, 0), offset: (CLOSE + HOLD) / T, easing: ease },
-              { transform: at(a + 36, R) },
+              // gentle start, soft stop when closed; a long expo ease-out to open
+              { transform: at(a, R), easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
+              { transform: at(a + TWIST, 0), offset: CLOSE / T },
+              { transform: at(a + TWIST, 0), offset: (CLOSE + HOLD) / T, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+              { transform: at(a + TWIST * 2, R) },
             ],
             { duration: T, fill: "forwards" }
           )
@@ -177,27 +182,32 @@ const INTRO = Object.assign({ enabled: true, clipSeconds: 3.2, oncePerVisit: tru
       document.body.appendChild(iris);
       flash.animate(
         [
+          // the exposure: fades in as the blades meet, out as they part
           { opacity: 0 },
-          { opacity: 0, offset: CLOSE / T },
-          { opacity: 0.16, offset: (CLOSE + 30) / T },
-          { opacity: 0, offset: (CLOSE + 140) / T },
+          { opacity: 0, offset: (CLOSE - 60) / T, easing: "ease-out" },
+          { opacity: 0.14, offset: (CLOSE + HOLD / 2) / T, easing: "ease-in-out" },
+          { opacity: 0, offset: (CLOSE + HOLD + 200) / T },
           { opacity: 0 },
         ],
         { duration: T }
       );
-      // shutter closed: the trailer is gone, the site waits behind the blades and settles as they open
-      setTimeout(() => {
-        box.style.visibility = "hidden";
-        [...new Set(document.querySelectorAll("body > header, body > main, body > footer, #nav"))].forEach(el => {
-          el.style.transformOrigin =
-            el.tagName === "MAIN" ? `50% ${innerHeight / 2 + scrollY}px` : `50% ${innerHeight / 2}px`;
-          el.animate([{ transform: "scale(1.06)" }, { transform: "scale(1)" }], {
-            duration: 900,
-            easing: ease,
-            fill: "backwards",
-          }).finished.then(() => (el.style.transformOrigin = ""));
+      // the site settles like a lens coming to rest; it is set up (scaled, on its own layer) while the blades close,
+      // so nothing has to be painted at the moment they open
+      document.querySelectorAll(ZOOM).forEach(el => {
+        el.style.willChange = "transform";
+        el.style.transformOrigin = `50% ${innerHeight / 2 - el.getBoundingClientRect().top}px`;
+        el.animate([{ transform: "scale(1.06)" }, { transform: "scale(1)" }], {
+          duration: 1300,
+          delay: CLOSE,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          fill: "backwards",
+        }).finished.finally(() => {
+          el.style.willChange = "";
+          el.style.transformOrigin = "";
         });
-      }, CLOSE);
+      });
+      // shutter closed: the trailer is gone, the site waits behind the blades
+      setTimeout(() => (box.style.visibility = "hidden"), CLOSE);
       let ended = false;
       const end = () => {
         if (ended) return;
