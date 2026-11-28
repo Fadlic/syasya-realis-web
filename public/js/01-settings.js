@@ -196,7 +196,7 @@ const DISCIPLINES = ARCHIVE.disciplines || ["Photography", "Videography", "Monta
         }
         shot.appendChild(dev);
       }
-      shot.insertAdjacentHTML("beforeend", `<div class="cursor mono">Play</div>`);
+      shot.insertAdjacentHTML("beforeend", `<div class="cursor mono">${tr("play", "Play")}</div>`);
       a.appendChild(shot);
       const meta = tx("div", "item-meta"),
         cat = tx("span", "mono"),

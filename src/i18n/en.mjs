@@ -113,6 +113,7 @@ export const ui = {
     copyBrief: "Copy brief",
   },
   about: {
+    label: "(About)",
     eyebrow: "The studio",
     mark: "Syasya&Realis monogram",
     studio: "Creative Studio",
@@ -157,7 +158,7 @@ export const ui = {
       team: "Team",
     },
   },
-  faq: { eyebrow: "Questions", cta: 'Didn\'t find <span class="serif">it?</span>', ask: "Ask us directly" },
+  faq: { label: "(FAQ)", eyebrow: "Questions", cta: 'Didn\'t find <span class="serif">it?</span>', ask: "Ask us directly" },
   guidelines: { englishOnly: "" },
   notfound: {
     eyebrow: "Out of frame",
@@ -182,6 +183,7 @@ export const ui = {
       guidelines: "Brand guidelines",
       faq: "FAQ",
     },
+    credit: "Website",
     rights: "All rights reserved.",
     reuse: "Photos, videos and designs on this site belong to their owners and may not be reused without permission.",
     line: "Photo · Video · Montage · Design",
