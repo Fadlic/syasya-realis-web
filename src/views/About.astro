@@ -11,7 +11,7 @@ const A = pageText(await getContent(), lang).about;
 <Base page="about" lang={lang}>
 <main id="about-us">
   <section class="ab-hero">
-    <div class="eyebrow mono"><span>(About) <span data-name>Syasya&Realis</span></span><span>{U.eyebrow}</span></div>
+    <div class="eyebrow mono"><span>{U.label} <span data-name>Syasya&Realis</span></span><span>{U.eyebrow}</span></div>
     <h1 set:html={heading(A.headline)} />
     <p class="lead" set:html={para(A.lead)} />
     <p class="lead" set:html={para(A.p2)} />
@@ -34,11 +34,11 @@ const A = pageText(await getContent(), lang).about;
         <b class="hs" data-k="s" style="left:33%;top:43%">S</b><b class="hs" data-k="r" style="left:76%;top:49%">R</b>
         <b class="hs" data-k="amp" style="left:54%;top:30%">&amp;</b><b class="hs" data-k="dia" style="left:56%;top:73%">◆</b></figure>
       <div>
-        <ol class="anat-list">
+        <div class="anat-list">
           {U.anat.map(([big, h, p], i) => (
-            <li data-k={["s", "r", "amp", "dia"][i]} tabindex="0">{i === 3 ? <span class="big dia"><i></i></span> : <span class="big">{big}</span>}<div><h3>{h}</h3><p>{p}</p></div></li>
+            <div data-k={["s", "r", "amp", "dia"][i]} tabindex="0" role="button" aria-pressed="false">{i === 3 ? <span class="big dia"><i></i></span> : <span class="big">{big}</span>}<div><h3>{h}</h3><p>{p}</p></div></div>
           ))}
-        </ol>
+        </div>
         <p class="anat-note">{U.anatNote}</p>
       </div>
     </div>

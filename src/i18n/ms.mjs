@@ -111,6 +111,7 @@ export const ui = {
     copyBrief: "Salin taklimat",
   },
   about: {
+    label: "(Tentang)",
     eyebrow: "Studio",
     mark: "Monogram Syasya&Realis",
     studio: "Studio Kreatif",
@@ -180,6 +181,7 @@ export const ui = {
       guidelines: "Garis panduan jenama",
       faq: "Soalan Lazim",
     },
+    credit: "Laman web",
     rights: "Hak cipta terpelihara.",
     reuse:
       "Foto, video dan reka bentuk di laman ini milik pemiliknya dan tidak boleh digunakan semula tanpa kebenaran.",

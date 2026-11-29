@@ -1,0 +1,314 @@
+/* =================== v2 design refinements (approved 19 Nov 2026) =================== */
+body:not(.v2) .v2-only {
+  display: none !important;
+}
+
+/* [1] Typography: readable sizes, balanced headings */
+body.v2 .mono {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+body.v2 .hero h1 {
+  letter-spacing: -0.052em;
+}
+body.v2 .hero-row p {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+body.v2 .h2 {
+  letter-spacing: -0.048em;
+  line-height: 0.97;
+  text-wrap: balance;
+}
+body.v2 .lead {
+  line-height: 1.6;
+}
+body.v2 p {
+  text-wrap: pretty;
+}
+body.v2 .svc p {
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+body.v2 .step p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+body.v2 .item-meta h3 {
+  letter-spacing: -0.025em;
+}
+body.v2 .f input,
+body.v2 .f select,
+body.v2 .f textarea {
+  font-size: 17px;
+}
+
+/* [2] Serif accent used only where it matters (hero + contact), in rose */
+body.v2 .h2 .serif {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: inherit;
+}
+body.v2 .hero h1 .serif,
+body.v2 .big .serif {
+  color: var(--rose);
+}
+
+/* [3] Accent & detail colour used consistently */
+body.v2 .eyebrow .num {
+  color: var(--rose);
+}
+body.v2 .eyebrow {
+  border-top-color: var(--line);
+}
+body.v2 .ph::after {
+  color: rgba(157, 217, 243, 0.75);
+  border-color: rgba(157, 217, 243, 0.35);
+}
+body.v2 :focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+body.v2 .filters button[aria-pressed="true"] {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--on-accent);
+}
+
+/* [4] One button system: primary (rose), secondary (outline), clear hover + arrow motion, 46px touch size */
+body.v2 .btn {
+  min-height: 46px;
+  padding: 12px 22px;
+}
+body.v2 .btn svg {
+  transition: transform 0.35s var(--ease);
+}
+body.v2 .btn:hover svg {
+  transform: translate(2px, -2px);
+}
+body.v2 .btn:not(.fill):hover {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rose);
+}
+body.v2 .btn.fill:hover {
+  background: var(--detail);
+  border-color: var(--detail);
+  color: var(--on-accent);
+}
+body.v2 .hero-row .acts {
+  align-items: center;
+  gap: 26px;
+}
+body.v2 .play {
+  font-size: 15px;
+}
+
+/* [5] Navigation: active section underline + reading progress */
+body.v2 .links a.l::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  background: var(--rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+body.v2 .links a.l:hover::after,
+body.v2 .links a.l.on::after {
+  transform: scaleX(1);
+}
+body.v2 .links a.l.on {
+  color: var(--ink);
+}
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--rose);
+  z-index: 70;
+}
+
+/* [6] Clients strip moved under the hero, one consistent style */
+.clients-label {
+  padding: 0 var(--pad);
+  margin: 0 0 -6px;
+  color: var(--ink-3);
+}
+body.v2 .clients-wrap {
+  padding-top: clamp(32px, 6vh, 64px);
+}
+body.v2 .clients span,
+body.v2 .clients span.s {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--ink-3);
+}
+body.v2 .clients span::after {
+  color: var(--rose);
+  opacity: 0.8;
+}
+
+/* [7] Work cards: tags out of the frame, "View" cue on hover */
+.meta-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: -6px;
+}
+.meta-tags span {
+  font-size: 12px;
+  color: var(--ink-3);
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  padding: 3px 10px;
+}
+.meta-view {
+  color: var(--rose);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s var(--ease);
+}
+body.v2 .item:hover .meta-view {
+  opacity: 1;
+  transform: none;
+}
+body.v2 .item-meta {
+  align-items: center;
+}
+
+/* [8] Service cards aligned to one baseline, key services marked */
+body.v2 .svc {
+  min-height: 0;
+  padding: 30px 24px 32px;
+}
+body.v2 .svc .ic {
+  margin-top: 22px;
+}
+body.v2 .svc h3 {
+  margin: 22px 0 10px;
+}
+body.v2 .svc ul {
+  margin-top: auto;
+  padding-top: 18px;
+}
+body.v2 .services {
+  border-top: 2px solid var(--rose);
+}
+
+/* [9] About: facts instead of counters */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 40px;
+}
+.facts div {
+  background: var(--bg);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.facts b {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.facts span {
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+/* [10] Gallery keeps its shape while photos load (no jumping) */
+body.v2 .ph-item img {
+  aspect-ratio: var(--ar);
+}
+
+/* [11] Contact: send straight to WhatsApp or email */
+.send-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn.wa {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--on-accent);
+}
+.btn.wa:hover {
+  background: var(--detail) !important;
+  border-color: var(--detail) !important;
+}
+
+/* [12] Footer with services, contact and a final call to action */
+.fgrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding: clamp(56px, 10vh, 96px) var(--pad) 40px;
+}
+.fgrid h5,
+.fgrid .fh {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+.fgrid a,
+.fgrid p {
+  display: block;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.9;
+  transition: color 0.3s;
+}
+.fgrid a:hover {
+  color: var(--rose);
+}
+.fgrid .fb {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.fgrid .fb i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+@media (max-width: 900px) {
+  .fgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .fgrid {
+    grid-template-columns: 1fr;
+  }
+}

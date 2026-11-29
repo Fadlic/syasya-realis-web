@@ -1,0 +1,432 @@
+/* ===================== INTERACTIVE (viewfinder · projector reel · graded manifesto) ===================== */
+#grid[hidden] {
+  display: none !important;
+}
+/* A. viewfinder cursor */
+@media (hover: hover) and (pointer: fine) {
+  body.vf-on:not(.intro-on),
+  body.vf-on:not(.intro-on) a,
+  body.vf-on:not(.intro-on) button,
+  body.vf-on:not(.intro-on) .item,
+  body.vf-on:not(.intro-on) .ph-item,
+  body.vf-on:not(.intro-on) .pf,
+  body.vf-on:not(.intro-on) .grade {
+    cursor: none;
+  }
+  body.vf-on input,
+  body.vf-on textarea,
+  body.vf-on select {
+    cursor: text;
+  }
+}
+.vf {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 400;
+  pointer-events: none;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.35s var(--ease),
+    height 0.35s var(--ease),
+    opacity 0.3s;
+}
+.vf i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #fff;
+  mix-blend-mode: difference;
+}
+.vf i:nth-child(1) {
+  left: 0;
+  top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+.vf i:nth-child(2) {
+  right: 0;
+  top: 0;
+  border-left: 0;
+  border-bottom: 0;
+}
+.vf i:nth-child(3) {
+  left: 0;
+  bottom: 0;
+  border-right: 0;
+  border-top: 0;
+}
+.vf i:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  border-left: 0;
+  border-top: 0;
+}
+.vf .x {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+.vf .read {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+.vf .read b {
+  color: var(--rose-t);
+  font-weight: 500;
+}
+.vf.lock .read {
+  opacity: 1;
+}
+.vf.lock .x {
+  background: var(--detail);
+}
+.vf.link {
+  width: 30px;
+  height: 30px;
+}
+.vf.focusing i {
+  border-color: var(--detail);
+}
+.shut {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.shut::before,
+.shut::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #000;
+  transform: scaleY(0);
+}
+.shut::before {
+  top: 0;
+  transform-origin: top;
+}
+.shut::after {
+  bottom: 0;
+  transform-origin: bottom;
+}
+.shut.go::before,
+.shut.go::after {
+  animation: blade 0.26s ease-in-out;
+}
+@keyframes blade {
+  50% {
+    transform: scaleY(1);
+  }
+}
+/* B. projector reel */
+.proj {
+  position: relative;
+  height: calc(var(--n, 7) * 45vh + 100vh);
+}
+.proj-stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 1600px;
+  perspective-origin: 30% 50%;
+  display: grid;
+  align-items: center;
+}
+.beam {
+  position: absolute;
+  left: -10%;
+  top: -30%;
+  width: 120%;
+  height: 160%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 160deg at 50% 0%,
+    rgba(157, 217, 243, 0) 0deg,
+    rgba(238, 246, 251, 0.07) 14deg,
+    rgba(157, 217, 243, 0.12) 20deg,
+    rgba(238, 246, 251, 0.07) 26deg,
+    rgba(157, 217, 243, 0) 40deg
+  );
+  animation: flick 3.2s steps(12) infinite;
+}
+@keyframes flick {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  40% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.95;
+  }
+}
+.dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.6;
+}
+.proj-track {
+  position: relative;
+  transform-style: preserve-3d;
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  justify-self: start;
+}
+.pf {
+  position: relative;
+  backface-visibility: hidden;
+  flex: none;
+  width: var(--fw);
+  padding: 44px 14px;
+  background: #0d0b0a;
+  cursor: pointer;
+}
+.pf::before,
+.pf::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16'%3E%3Crect x='8' y='1' width='14' height='14' rx='3' fill='%23eef6fb' fill-opacity='.2'/%3E%3C/svg%3E")
+    0 0/30px 16px repeat-x;
+}
+.pf::before {
+  top: 14px;
+}
+.pf::after {
+  bottom: 14px;
+}
+.pf .fr {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #000;
+  filter: brightness(0.38) saturate(0.3) blur(1px);
+  transform: scale(0.92);
+  transition:
+    filter 0.7s var(--ease),
+    transform 0.9s var(--ease);
+}
+.pf.on .fr {
+  filter: none;
+  transform: none;
+}
+.pf .fr img,
+.pf .fr video,
+.pf .fr .ph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pf .edge {
+  position: absolute;
+  top: 2px;
+  left: 16px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: rgba(157, 217, 243, 0.6);
+}
+.pf .edge b {
+  color: var(--rose-t);
+  font-weight: 500;
+}
+.proj-info {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(24px, 7vh, 64px);
+  display: grid;
+  gap: 6px;
+  z-index: 2;
+}
+.proj-info h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 60px);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.proj-info h3 i {
+  color: var(--detail);
+}
+.proj-info .mono {
+  color: var(--ink-3);
+}
+#projNo {
+  color: var(--rose-t);
+}
+.proj-bar {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(10px, 3vh, 28px);
+  height: 1px;
+  background: var(--line);
+}
+.proj-bar i {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--rose);
+}
+.proj-hint {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(24px, 7vh, 64px);
+  z-index: 2;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--ink-3);
+}
+.proj-hint a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease-out;
+}
+.proj-hint a:hover {
+  border-color: var(--ink-3);
+}
+/* C. raw → graded manifesto */
+.grade {
+  position: relative;
+  overflow: hidden;
+  cursor: ew-resize;
+  --x: 50%;
+}
+.grade canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+#gradeFin {
+  clip-path: inset(0 0 0 var(--x));
+}
+.grade blockquote,
+.grade figcaption {
+  position: relative;
+  z-index: 2;
+}
+.grade blockquote p {
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.55);
+}
+.grade .gdiv {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 1px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 1;
+}
+.grade .gdiv::after {
+  content: "⟷";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 8, 7, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-size: 16px;
+  backdrop-filter: blur(6px);
+}
+.grade .gl {
+  position: absolute;
+  top: 18px;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+}
+.grade .gl.l {
+  left: 22px;
+}
+.grade .gl.r {
+  right: 22px;
+  color: var(--detail);
+}
+@media (max-width: 480px) {
+  /* too narrow for both labels on one line: the graded one drops below */
+  .grade .gl.r {
+    top: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    animation: none;
+  }
+}
+body.intro-on .vf {
+  opacity: 0 !important;
+}
+@media (max-width: 700px) {
+  .proj-hint {
+    top: 72px;
+    bottom: auto;
+  }
+  .proj-hint span {
+    display: none;
+  }
+  .proj {
+    height: calc(var(--n, 7) * 40vh + 100vh);
+  }
+}
+.pf .fr .ph {
+  position: absolute;
+  inset: 0;
+}

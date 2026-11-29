@@ -25,7 +25,7 @@ export const DEFAULTS = {
   /* ---------- site settings ---------- */
   site: {
     contact: {
-      email: "hello@studio.com",
+      email: "syasyaandrealis@gmail.com",
       instagram: "", // full link, e.g. https://instagram.com/syasyarealis
       whatsapp: "", // number with country code, digits only, e.g. 6281234567890
     },

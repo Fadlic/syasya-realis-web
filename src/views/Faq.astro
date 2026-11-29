@@ -11,7 +11,7 @@ const F = pageText(await getContent(), lang).faq;
 <Base page="faq" lang={lang}>
 <main id="faq">
   <section class="ab-hero">
-    <div class="eyebrow mono"><span>(FAQ) <span data-name>Syasya&Realis</span></span><span>{U.eyebrow}</span></div>
+    <div class="eyebrow mono"><span>{U.label} <span data-name>Syasya&Realis</span></span><span>{U.eyebrow}</span></div>
     <h1 set:html={heading(F.headline)} />
     <p class="lead" set:html={para(F.lead)} />
   </section>

@@ -1,0 +1,174 @@
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+.hero-media > * {
+  position: absolute;
+  inset: 0;
+}
+.hero-media video {
+  transform: scale(1.04);
+}
+.hero-media .ph::before {
+  background:
+    radial-gradient(60% 70% at 70% 30%, #4a0a12 0%, transparent 60%),
+    radial-gradient(50% 60% at 20% 70%, #14232c 0%, transparent 60%), #0a0807;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.hero-media .ph::after {
+  position: absolute;
+  top: 120px;
+  right: var(--pad);
+}
+@keyframes drift {
+  to {
+    transform: scale(1.15) translate(-3%, 2%);
+  }
+}
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 8, 7, 0.55) 0%,
+    rgba(10, 8, 7, 0.1) 35%,
+    rgba(10, 8, 7, 0.35) 65%,
+    var(--bg) 100%
+  );
+}
+.hud {
+  position: absolute;
+  z-index: 3;
+  top: 84px;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-2);
+}
+.rec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rec i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rec);
+  animation: blink 1.4s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+.frame {
+  position: absolute;
+  z-index: 2;
+  inset: 70px var(--pad) 0;
+  pointer-events: none;
+}
+.frame i {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(157, 217, 243, 0.55);
+  border-style: solid;
+  border-width: 0;
+}
+.frame i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.frame i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  padding: 0 var(--pad) clamp(28px, 6vh, 64px);
+}
+.hero h1 {
+  font-size: clamp(56px, 11.5vw, 200px);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  font-weight: 600;
+}
+.hero h1 .serif {
+  font-size: 1.08em;
+  letter-spacing: -0.03em;
+}
+.hero h1 .ln {
+  display: block;
+  overflow: hidden;
+}
+.hero h1 .ln > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.9s var(--ease-out);
+}
+body.ready .hero h1 .ln > span {
+  transform: none;
+}
+body.ready .hero h1 .ln:nth-child(2) > span {
+  transition-delay: 0.08s;
+}
+.hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: clamp(20px, 4vh, 40px);
+  flex-wrap: wrap;
+}
+.hero-row p {
+  max-width: 44ch;
+  color: var(--ink-2);
+  font-size: clamp(15px, 1.25vw, 18px);
+}
+.hero-row .acts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.play b {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--rec);
+  transition: transform 0.4s var(--ease);
+}
+.play:hover b {
+  transform: scale(1.1);
+}
+.play svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+}

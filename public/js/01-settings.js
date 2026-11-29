@@ -25,7 +25,7 @@ const PREVIEW_PLACEHOLDERS = false; // true = show empty slots (layout preview o
 const SITE = {
   name: "Syasya&Realis", // company name
   short: "S&R", // short mark (film strip edge print)
-  email: SITE_DATA.email || "hello@studio.com",
+  email: SITE_DATA.email || "syasyaandrealis@gmail.com",
   instagram: SITE_DATA.instagram || "#",
   whatsapp: SITE_DATA.whatsapp || "#",
   whatsappNumber: SITE_DATA.whatsappNumber || "", // used by "Send via WhatsApp"
@@ -196,7 +196,7 @@ const DISCIPLINES = ARCHIVE.disciplines || ["Photography", "Videography", "Monta
         }
         shot.appendChild(dev);
       }
-      shot.insertAdjacentHTML("beforeend", `<div class="cursor mono">Play</div>`);
+      shot.insertAdjacentHTML("beforeend", `<div class="cursor mono">${tr("play", "Play")}</div>`);
       a.appendChild(shot);
       const meta = tx("div", "item-meta"),
         cat = tx("span", "mono"),
@@ -243,7 +243,10 @@ const DISCIPLINES = ARCHIVE.disciplines || ["Photography", "Videography", "Monta
       const open = () => openLB("video", i);
       a.addEventListener("click", open);
       a.addEventListener("keydown", e => {
-        if (e.key === "Enter") open();
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
       });
       grid.appendChild(a);
     });
@@ -313,7 +316,10 @@ const DISCIPLINES = ARCHIVE.disciplines || ["Photography", "Videography", "Monta
       const open = () => openLB("design", i);
       a.onclick = open;
       a.onkeydown = e => {
-        if (e.key === "Enter") open();
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
       };
     });
   } /* end home page only */
