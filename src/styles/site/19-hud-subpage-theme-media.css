@@ -123,12 +123,12 @@ body.ref #ab-mark .anat-mark {
   border-color: transparent;
   box-shadow: 0 30px 60px -30px rgba(10, 8, 7, 0.6);
 }
-body.ref #ab-mark .anat-list li {
+body.ref #ab-mark .anat-list > div {
   background: rgba(10, 8, 7, 0.9);
   border-color: transparent;
   color: #eef6fb;
 }
-body.ref #ab-mark .anat-list li.on {
+body.ref #ab-mark .anat-list > div.on {
   border-color: #e20a21;
   background: #0a0807;
 }

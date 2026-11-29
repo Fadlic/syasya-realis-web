@@ -243,7 +243,10 @@ const DISCIPLINES = ARCHIVE.disciplines || ["Photography", "Videography", "Monta
       const open = () => openLB("video", i);
       a.addEventListener("click", open);
       a.addEventListener("keydown", e => {
-        if (e.key === "Enter") open();
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
       });
       grid.appendChild(a);
     });
@@ -313,7 +316,10 @@ const DISCIPLINES = ARCHIVE.disciplines || ["Photography", "Videography", "Monta
       const open = () => openLB("design", i);
       a.onclick = open;
       a.onkeydown = e => {
-        if (e.key === "Enter") open();
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
       };
     });
   } /* end home page only */

@@ -112,7 +112,8 @@
   display: grid;
   gap: 10px;
 }
-.anat-list li {
+.anat-list > div {
+  letter-spacing: -0.005em; /* was inherited from the global li rule */
   display: grid;
   grid-template-columns: 72px 1fr;
   gap: 18px;
@@ -127,8 +128,8 @@
     transform 0.4s var(--ease);
   outline: none;
 }
-.anat-list li.on,
-.anat-list li:focus-visible {
+.anat-list > div.on,
+.anat-list > div:focus-visible {
   background: rgba(255, 255, 255, 0.04);
   border-color: rgba(226, 10, 33, 0.6);
   transform: translateX(8px);

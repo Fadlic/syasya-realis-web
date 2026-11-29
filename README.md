@@ -24,7 +24,7 @@ npm run dev      # http://localhost:4321
 npm run build    # static files in dist/
 ```
 
-Requires Node 20.3 or newer.
+Requires Node 22.23.4 or newer (see `package.json` engines and `.node-version`).
 
 ## Layout
 

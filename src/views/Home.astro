@@ -100,7 +100,7 @@ const file = (p) => (p || "").split("/").pop();
       <p class="lead" style="max-width:38ch" set:html={para(T.designIntro)} />
     </div>
     <div class="design-grid" id="designGrid">{DESIGN.map((d) => (
-      <article class={`d-item ${d.size || ""}`} tabindex="0"><div class="shot" style={d.ar ? `--ar:${d.ar}` : undefined}><img alt={d.alt || d.title} loading="lazy" decoding="async" src={d.src}></div><div class="item-meta"><h3 style="font-size:17px">{d.title}</h3><span class="mono">{d.cat}</span></div></article>
+      <div class={`d-item ${d.size || ""}`} tabindex="0" role="button" aria-label={d.title}><div class="shot" style={d.ar ? `--ar:${d.ar}` : undefined}><img alt={d.alt || d.title} loading="lazy" decoding="async" src={d.src}></div><div class="item-meta"><h3 style="font-size:17px">{d.title}</h3><span class="mono">{d.cat}</span></div></div>
     ))}</div>
   </section>
 

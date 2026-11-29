@@ -14,10 +14,13 @@
     st.addEventListener("pointerleave", () => (m.style.transform = ""));
   }
   // anatomy: list <-> hotspots
-  const items = [...document.querySelectorAll(".anat-list li")],
+  const items = [...document.querySelectorAll(".anat-list > div")],
     spots = [...document.querySelectorAll(".anat-mark .hs")];
   const pick = k => {
-    items.forEach(i => i.classList.toggle("on", i.dataset.k === k));
+    items.forEach(i => {
+      i.classList.toggle("on", i.dataset.k === k);
+      i.setAttribute("aria-pressed", i.dataset.k === k);
+    });
     spots.forEach(s => s.classList.toggle("on", s.dataset.k === k));
   };
   [...items, ...spots].forEach(el => {
