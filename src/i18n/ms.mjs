@@ -156,7 +156,7 @@ export const ui = {
       team: "Pasukan",
     },
   },
-  faq: { label: "(Soalan Lazim)", eyebrow: "Soalan", cta: 'Tidak <span class="serif">jumpa?</span>', ask: "Tanya kami terus" },
+  faq: { eyebrow: "Soalan", cta: 'Tidak <span class="serif">jumpa?</span>', ask: "Tanya kami terus" },
   guidelines: { englishOnly: "Garis panduan jenama tersedia dalam bahasa Inggeris." },
   notfound: {
     eyebrow: "Di luar bingkai",

@@ -116,3 +116,10 @@ body.v2 textarea:focus-visible {
   position: absolute;
   inset: -3px;
 }
+
+/* small phones: the contact email fits its row without pushing the page sideways (17px elsewhere) */
+@media (max-width: 400px) {
+  #copyMail [data-email] {
+    font-size: 15px;
+  }
+}
